@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saylani Mass IT Training - Admission Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Saylani Mass IT Training — Admission Form</h1>
+        <p class="lead">Fill this form to apply. Fields marked with * are required. Photo upload is optional.</p>
+
+        <form id="admissionForm" autocomplete="off">
+            <div class="full">
+                <label for="fullName">Full name *</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="e.g. Ali Khan">
+                <div id="err-fullName" class="error" aria-live="polite"></div>
+            </div>
+
+            <div>
+                <label for="fatherName">Father / Guardian name *</label>
+                <input id="fatherName" name="fatherName" type="text" required>
+                <div id="err-fatherName" class="error"></div>
+            </div>
+
+            <div>
+                <label for="cnic">CNIC (13 digits) *</label>
+                <input id="cnic" name="cnic" type="text" required placeholder="xxxxx-xxxxxxx-x or 13 digits">
+                <div id="err-cnic" class="error"></div>
+            </div>
+
+            <div>
+                <label for="dob">Date of birth *</label>
+                <input id="dob" name="dob" type="date" required>
+                <div id="err-dob" class="error"></div>
+            </div>
+
+            <div>
+                <label for="gender">Gender *</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+                <div id="err-gender" class="error"></div>
+            </div>
+
+            <div>
+                <label for="phone">Phone number *</label>
+                <input id="phone" name="phone" type="text" required placeholder="e.g. 03XXXXXXXXX">
+                <div id="err-phone" class="error"></div>
+            </div>
+
+            <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="optional">
+                <div id="err-email" class="error"></div>
+            </div>
+
+            <div class="full">
+                <label for="address">Address *</label>
+                <input id="address" name="address" type="text" required>
+                <div id="err-address" class="error"></div>
+            </div>
+
+            <div>
+                <label for="city">City *</label>
+                <input id="city" name="city" type="text" required>
+                <div id="err-city" class="error"></div>
+            </div>
+
+            <div>
+                <label for="education">Highest education *</label>
+                <select id="education" name="education" required>
+                    <option value="">Select</option>
+                    <option>Matric</option>
+                    <option>Intermediate</option>
+                    <option>Graduate</option>
+                    <option>Diploma / Vocational</option>
+                    <option>Other</option>
+                </select>
+                <div id="err-education" class="error"></div>
+            </div>
+
+            <div class="full">
+                <label for="course">Preferred course *</label>
+                <select id="course" name="course" required>
+                    <option value="">Select a course</option>
+                    <option>Web Development</option>
+                    <option>Graphic Design</option>
+                    <option>Mobile App Development</option>
+                    <option>Data Science</option>
+                    <option>Networking</option>
+                </select>
+                <div id="err-course" class="error"></div>
+            </div>
+
+            <div class="full">
+                <label for="experience">Previous experience (optional)</label>
+                <textarea id="experience" name="experience"
+                    placeholder="Any previous training, projects or certificates"></textarea>
+            </div>
+
+            <div>
+                <label for="photo">Photo (optional, JPG/PNG, &le; 2MB)</label>
+                <input id="photo" name="photo" type="file" accept="image/*">
+                <div style="margin-top:8px"><img id="previewImg" class="preview" alt="photo preview" /></div>
+                <div id="err-photo" class="error"></div>
+            </div>
+
+            <div>
+                <label for="agree">Agree to terms *</label>
+                <div class="row" style="align-items:center">
+                    <input id="agree" name="agree" type="checkbox" required>
+                    <div class="note" style="margin-left:8px">I confirm that the information provided is correct.</div>
+                </div>
+                <div id="err-agree" class="error"></div>
+            </div>
+
+            <div class="actions">
+                <button id="submitBtn" class="btn" type="submit">Submit application</button>
+                <button id="resetBtn" type="button" class="secondary">Reset</button>
+                <div id="status" class="status">All data stored securely in Firestore & optional photo in Storage.</div>
+            </div>
+        </form>
+
+        <hr style="margin-top:18px" />
+        <p class="note">Instructions: Replace the firebaseConfig object in the script with your Firebase web app config.
+            Make sure Firestore and Storage are enabled in your Firebase console. This sample uses Firebase CDN (compat)
+            so beginners won't run into module import errors.</p>
+    </div>
+
+
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
